@@ -102,7 +102,7 @@ JEKYLL_DIR=/path/to/zhouzhengjeff.github.io npm run migrate
 
 迁移脚本会：从文件名取日期并生成 slug；只保留 `title / tags`，丢弃 `layout / header-style / catalog / author`；修复空标签和异常标签；按标题与标签归入四个系列；只复制被引用的图片，> 300KB 的转为 webp 压缩；标题层级整体下降一级；把 `/assets/*.mp4` 视频链接转为 `<video>` 播放器。
 
-> 原仓库的视频合计约 650MB，不适合放进本站仓库，因此视频通过 jsDelivr 从原仓库的**固定 commit** 加载（`MEDIA_BASE` 环境变量可改）。如果将来删除原仓库或改写其历史，需要把视频迁到其它存储并重新运行迁移。
+> 视频不再进仓库：迁移脚本只处理文章与被引用的图片，mp4 一律放站外存储，地址由 `src/data/videos.ts` 的 `MEDIA_BASE`（或 `videos.json` 里的完整 URL）指向。更换托管位置时只改这一处。
 
 ## 部署到 GitHub Pages
 
