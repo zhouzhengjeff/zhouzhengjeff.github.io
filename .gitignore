@@ -24,3 +24,6 @@ Thumbs.db
 
 # python
 __pycache__/
+
+# 视频不进仓库：仓库超过 100MB 就无法发布，视频统一走 jsDelivr（见 src/data/videos.ts）
+public/videos/

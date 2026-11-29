@@ -59,8 +59,17 @@ export function videoCategories(list: Video[] = VIDEOS): { category: string; cou
     .sort((a, b) => b.count - a.count || order.indexOf(a.category) - order.indexOf(b.category));
 }
 
+/**
+ * 视频文件不进仓库：仓库一旦超过 100MB 就无法发布。
+ * 现有视频统一从本仓库固定 commit（35997e7）经 jsDelivr 加载，那里仍保留着 public/videos/*.mp4。
+ * 迁移到其它存储时只改这一行；videos.json 里的 src 也可以直接写完整 URL。
+ */
+const MEDIA_BASE = 'https://cdn.jsdelivr.net/gh/zhouzhengjeff/zhouzhengjeff.github.io@35997e7/public';
+
 export function videoSrc(v: Video): string {
-  return withBase(`/${v.src.replace(/^\//, '')}`);
+  const src = v.src.replace(/^\//, '');
+  if (/^https?:\/\//.test(src)) return src;
+  return MEDIA_BASE ? `${MEDIA_BASE.replace(/\/$/, '')}/${src}` : withBase(`/${src}`);
 }
 
 export function posterSrc(v: Video): string {

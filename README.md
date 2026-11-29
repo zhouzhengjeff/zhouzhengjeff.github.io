@@ -36,7 +36,7 @@ npm run check:links   # 检查 dist/ 中所有站内链接与资源是否存在
 .
 ├── .github/workflows/deploy.yml   # GitHub Pages 自动部署
 ├── astro.config.mjs               # 站点配置（SITE / BASE 环境变量）
-├── public/                        # 原样拷贝的静态文件（favicon、og.jpg、videos/*.mp4、posters/*.webp）
+├── public/                        # 原样拷贝的静态文件（favicon、og.jpg、posters/*.webp；视频不在仓库里）
 ├── scripts/
 │   ├── migrate-posts.py           # Jekyll → Astro 迁移脚本
 │   └── screenshots.py             # 本地截图校验
@@ -79,16 +79,20 @@ cover: "./images/my-post/cover.webp"   # 可选：封面图
 
 ### 添加视频号视频
 
-1. 把竖版视频（建议 540×960、≤ 6MB 的 H.264 mp4）放到 `public/videos/<slug>.mp4`，封面放到 `public/posters/<slug>.webp`。
-2. 在 `src/data/videos.json` 顶部追加一条：
+> **视频不进仓库。** 仓库体积超过 100MB 就无法发布（FreeMilk 预览）；容量也会让 clone 和部署变慢。现有视频已从仓库移出，统一从本仓库固定 commit `35997e7` 经 jsDelivr 加载，前缀写在 `src/data/videos.ts` 的 `MEDIA_BASE` 里。
+
+1. 新视频放到站外存储（推荐另建一个 media 仓库，体积大也不影响本站），拿到直链。
+2. 在 `src/data/videos.json` 顶部追加一条，`src` 直接写完整 URL：
 
 ```json
 { "slug": "2026-11-12-xxx", "title": "标题", "date": "2026-11-12", "duration_sec": 300, "width": 540, "height": 960,
-  "poster": "posters/2026-11-12-xxx.webp", "src": "videos/2026-11-12-xxx.mp4", "size_mb": 4.2,
+  "poster": "posters/2026-11-12-xxx.webp", "src": "https://cdn.jsdelivr.net/gh/zhouzhengjeff/media@main/videos/2026-11-12-xxx.mp4", "size_mb": 4.2,
   "category": "AI Agent", "description": "一句话简介" }
 ```
 
-分类配色与顺序在 `src/data/videos.ts` 的 `CATEGORY_META`，频道数据（关注、获赞等）在 `CHANNEL`。首页自动展示最新 8 个，`/videos` 展示全部；路径会自动加上 `BASE` 前缀，视频只在点击播放时才加载（`preload="none"`）。
+3. 封面仍放 `public/posters/<slug>.webp`（几十 KB，随仓库发布）。
+
+`src` 写成相对路径时会被拼到 `MEDIA_BASE` 后面，写成完整 URL 时原样使用；`public/videos/` 已在 `.gitignore` 里，避免误提交。
 
 ### 从 Jekyll 重新迁移
 
