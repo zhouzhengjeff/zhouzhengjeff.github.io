@@ -1,5 +1,44 @@
 [
   {
+    "slug": "2026-12-30-agent-codebase-checkup-10-prompts",
+    "title": "让Agent给代码库体检的10条提示词",
+    "date": "2026-12-30",
+    "duration_sec": 518,
+    "width": 540,
+    "height": 960,
+    "poster": "posters/2026-12-30-agent-codebase-checkup-10-prompts.webp",
+    "src": "https://cdn.jsdelivr.net/gh/zhouzhengjeff/zhouzhengjeff.github.io@db2f5732c471607a47d92193856b463f792778c2/public/videos/2026-12-30-agent-codebase-checkup-10-prompts.mp4",
+    "size_mb": 6.45,
+    "category": "Claude Code / AI 编程",
+    "description": "别只让 Agent 写代码：10 条一次性提示词给代码库做体检，一项收益一个 PR，按收益×风险排序。"
+  },
+  {
+    "slug": "2026-12-30-claude-film-pipeline-7-prompts",
+    "title": "7套提示词让Claude搭起电影流水线",
+    "date": "2026-12-30",
+    "duration_sec": 475,
+    "width": 540,
+    "height": 960,
+    "poster": "posters/2026-12-30-claude-film-pipeline-7-prompts.webp",
+    "src": "https://cdn.jsdelivr.net/gh/zhouzhengjeff/zhouzhengjeff.github.io@db2f5732c471607a47d92193856b463f792778c2/public/videos/2026-12-30-claude-film-pipeline-7-prompts.mp4",
+    "size_mb": 5.85,
+    "category": "Claude Code / AI 编程",
+    "description": "逐条拆解 7 份 Claude Code 电影提示词：分镜、动画代码、剪辑、质检怎么串成流水线，哪一环它做不了。"
+  },
+  {
+    "slug": "2026-12-27-one-person-company-survival-guide",
+    "title": "一人公司生存指南",
+    "date": "2026-12-27",
+    "duration_sec": 442,
+    "width": 540,
+    "height": 960,
+    "poster": "posters/2026-12-27-one-person-company-survival-guide.webp",
+    "src": "https://cdn.jsdelivr.net/gh/zhouzhengjeff/zhouzhengjeff.github.io@db2f5732c471607a47d92193856b463f792778c2/public/videos/2026-12-27-one-person-company-survival-guide.mp4",
+    "size_mb": 5.67,
+    "category": "AI Agent",
+    "description": "1 个人、5 个部门、20 个 Agent：执行全交给 AI，你只亲自拍板 5 件事。"
+  },
+  {
     "slug": "2026-12-22-ai-agent-teams-beginner-to-practice",
     "title": "AI智能体团队从入门到实战",
     "date": "2026-12-22",
