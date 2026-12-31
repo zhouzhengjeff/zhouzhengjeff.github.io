@@ -26,13 +26,13 @@ export const CHANNEL = {
   name: '爪哇爹',
   platform: '微信视频号',
   location: '湖南 长沙',
-  asOf: '2026-11-11',
+  asOf: '2026-12-31',
   cta: '微信搜索视频号「爪哇爹」',
   stats: [
-    { label: '关注', value: 914 },
-    { label: '获赞', value: 3441 },
-    { label: '喜欢', value: 5390 },
-    { label: '原创', value: 233 },
+    { label: '关注', value: 956 },
+    { label: '获赞', value: 3513 },
+    { label: '喜欢', value: 5417 },
+    { label: '原创', value: 267 },
   ],
 } as const;
 
